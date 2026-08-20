@@ -1,0 +1,29 @@
+{
+	"schemaVersion": 1,
+	"id": "disable-tnt",
+	"version": "${version}",
+	"name": "Disable TNT",
+	"description": "This mod disable explosion itself in mixin level, which means **NO ONES** can't make an explosion in the server.",
+	"authors": [
+		"io5533"
+	],
+	"contact": {
+		"sources": "https://github.com/io5533/disable-tnt-fabric"
+	},
+	"license": "CC0-1.0",
+	"icon": "icon.png",
+	"environment": "server",
+	"entrypoints": {
+		"main": [
+			"io5533.disabletnt.DisableTNT"
+		]
+	},
+	"mixins": [
+		"disable-tnt.mixins.json"
+	],
+	"depends": {
+		"fabricloader": ">=0.19.3",
+		"minecraft": "~26.2",
+		"java": ">=25"
+	}
+}

@@ -1,0 +1,14 @@
+{
+	"required": true,
+	"package": "io5533.disabletnt.mixin",
+	"compatibilityLevel": "JAVA_25",
+	"mixins": [
+		"DisableExplosionMixin"
+	],
+	"injectors": {
+		"defaultRequire": 1
+	},
+	"overwrites": {
+		"requireAnnotations": true
+	}
+}
