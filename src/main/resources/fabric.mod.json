@@ -10,7 +10,7 @@
 	"contact": {
 		"sources": "https://github.com/io5533/disable-tnt-fabric"
 	},
-	"license": "CC0-1.0",
+	"license": "MIT",
 	"icon": "icon.png",
 	"environment": "server",
 	"entrypoints": {
