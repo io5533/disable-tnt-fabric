@@ -23,7 +23,7 @@ public class Config {
 		return instance;
 	}
 
-	public boolean admin_commands = true;
+	public boolean admin_commands = false;
 	public boolean explode = false;
 	public boolean block_blow = false;
 	public Config() {}
