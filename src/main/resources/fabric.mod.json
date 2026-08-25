@@ -10,7 +10,7 @@
 	"contact": {
 		"sources": "https://github.com/io5533/disable-tnt-fabric"
 	},
-	"license": "CC0-1.0",
+	"license": "MIT",
 	"icon": "icon.png",
 	"environment": "server",
 	"entrypoints": {
@@ -24,6 +24,7 @@
 	"depends": {
 		"fabricloader": ">=0.19.3",
 		"minecraft": "~26.1.1",
-		"java": ">=25"
+		"java": ">=25",
+		"fabric-api": "*"
 	}
 }
