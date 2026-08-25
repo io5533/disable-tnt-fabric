@@ -1,0 +1,46 @@
+package io5533.disabletnt;
+
+import com.google.gson.Gson;
+import com.google.gson.GsonBuilder;
+
+import java.io.File;
+import java.io.IOException;
+import java.nio.file.Files;
+import java.nio.file.Path;
+
+public class Config {
+	public static final File CONFIG_FILE = new File("config/disabletnt.json");
+	private static final Gson GSON = new GsonBuilder().setPrettyPrinting().create();
+	private static volatile Config instance = null;
+	public static Config getInstance() {
+		if (instance == null) {
+            try {
+                instance = Config.load();
+            } catch (IOException e) {
+                throw new RuntimeException(e);
+            }
+        }
+		return instance;
+	}
+
+	public boolean admin_commands = true;
+	public boolean explode = false;
+	public boolean block_blow = false;
+	public Config() {}
+
+	private static Config load() throws IOException {
+
+		if (CONFIG_FILE.exists() && Files.size(CONFIG_FILE.toPath()) > 0) {
+			Config config = GSON.fromJson(Files.readString(CONFIG_FILE.toPath()), Config.class);
+			if (config != null) return config;
+		}
+		Config config = new Config();
+		config.save();
+		return config;
+	}
+
+	public void save() throws IOException {
+		if (CONFIG_FILE.toPath().getParent() != null) Files.createDirectories(CONFIG_FILE.toPath().getParent());
+		Files.writeString(CONFIG_FILE.toPath(), GSON.toJson(this));
+	}
+}
